@@ -22,6 +22,7 @@ var CONFIG = {
   hitPauseMs: 800,
   hitboxInset: 5,       // hitboxes shrink by this much on every side
   maxFrameMs: 50,
+  swipeMinPx: 24,       // a shorter touch movement counts as a tap
 
   // One entry per stage, played in order.
   stages: [

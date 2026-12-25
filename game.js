@@ -97,14 +97,86 @@
     play(sound || (gained > 0 ? 'score' : 'hop'));
   }
 
+  function tryStart() {
+    if (Logic.canStart(game)) startGame();
+  }
+
   function onKeyDown(event) {
     var isArrow = event.code.indexOf('Arrow') === 0;
     if (isArrow || event.code === 'Space') event.preventDefault();
     if (event.repeat) return; // holding a key must not repeat the hop
     unlockAudio();
     if (event.code === 'KeyM') muted = !muted;
-    if (event.code === 'Space' && Logic.canStart(game)) startGame();
+    if (event.code === 'Space') tryStart();
     if (HOP_KEYS[event.code]) hop(HOP_KEYS[event.code]);
+  }
+
+  // ---- Touch input ----
+
+  var touchUi = false;   // true once we know the player is on a touch screen
+  var swipeStart = null;
+
+  // Shows the on-screen buttons and switches the prompts from keys to taps.
+  function enableTouchUi() {
+    touchUi = true;
+    document.body.classList.add('touch');
+  }
+
+  function detectTouch() {
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse) enableTouchUi();
+  }
+
+  function noteTouch(event) {
+    if (event.pointerType === 'touch' && !touchUi) enableTouchUi();
+  }
+
+  function swipeDirection(dx, dy) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < CONFIG.swipeMinPx) return null; // a tap
+    if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+    return dy > 0 ? 'down' : 'up';
+  }
+
+  function onCanvasDown(event) {
+    event.preventDefault();
+    noteTouch(event);
+    unlockAudio();
+    swipeStart = { x: event.clientX, y: event.clientY };
+  }
+
+  // A swipe hops that way. A tap starts the game, or hops forward during play.
+  function onCanvasUp(event) {
+    if (!swipeStart) return;
+    var direction = swipeDirection(event.clientX - swipeStart.x, event.clientY - swipeStart.y);
+    swipeStart = null;
+    if (direction) return hop(direction);
+    if (Logic.canStart(game)) return startGame();
+    hop('up');
+  }
+
+  function onButtonDown(event) {
+    event.preventDefault();
+    noteTouch(event);
+    unlockAudio();
+    var button = event.currentTarget;
+    if (button.dataset.hop) hop(button.dataset.hop);
+    if (button.dataset.action === 'start') tryStart();
+    if (button.dataset.action === 'mute') muted = !muted;
+  }
+
+  function setUpTouch() {
+    detectTouch();
+    canvas.addEventListener('pointerdown', onCanvasDown);
+    canvas.addEventListener('pointerup', onCanvasUp);
+    canvas.addEventListener('pointercancel', function () { swipeStart = null; });
+    var buttons = document.querySelectorAll('.touch-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('pointerdown', onButtonDown);
+    }
+  }
+
+  function prompt(action) {
+    return (touchUi ? 'Tap' : 'Press Space') + ' to ' + action;
   }
 
   // ---- Drawing helpers ----
@@ -442,7 +514,8 @@
     ctx.fillText('Stage ' + game.stage + ' of ' + CONFIG.stages.length, CONFIG.width / 2, 10);
     ctx.fillStyle = '#5c5a52';
     ctx.font = '13px Arial, sans-serif';
-    ctx.fillText(muted ? 'Sound off (M)' : 'Sound on (M)', CONFIG.width / 2, 34);
+    var soundKey = touchUi ? '' : ' (M)';
+    ctx.fillText((muted ? 'Sound off' : 'Sound on') + soundKey, CONFIG.width / 2, 34);
   }
 
   function drawPopups() {
@@ -478,18 +551,18 @@
     drawOverlay();
     drawText('Doggy Doge', 190, 72);
     drawText('Get the dog across the road, ' + CONFIG.stages.length + ' stages in a row.', 270, 24);
-    drawText('Arrow keys or WASD to hop', 315, 24);
-    drawText('M to mute the sound', 355, 20);
+    drawText(touchUi ? 'Swipe, or use the buttons, to hop' : 'Arrow keys or WASD to hop', 315, 24);
+    drawText(touchUi ? 'A tap hops forward' : 'M to mute the sound', 355, 20);
     ctx.fillStyle = colors.centerLine;
-    drawText('Press Space to start', 440, 32);
+    drawText(prompt('start'), 440, 32);
   }
 
-  function drawEndScreen(title, prompt) {
+  function drawEndScreen(title, promptText) {
     drawOverlay();
     drawText(title, 230, 56);
     drawText('Final score: ' + game.score, 305, 28);
     ctx.fillStyle = colors.centerLine;
-    drawText(prompt, 400, 28);
+    drawText(promptText, 400, 28);
   }
 
   var STAGE_HINTS = {
@@ -515,7 +588,7 @@
     drawText('All ' + CONFIG.stages.length + ' stages cleared', 270, 26);
     drawText('Final score: ' + game.score, 320, 28);
     ctx.fillStyle = colors.centerLine;
-    drawText('Press Space to play again', 410, 28);
+    drawText(prompt('play again'), 410, 28);
   }
 
   function updateConfetti(dt) {
@@ -579,7 +652,7 @@
     drawHud();
     if (game.state === 'stageclear') drawStageClear();
     if (game.state === 'won') drawWinScreen();
-    if (game.state === 'gameover') drawEndScreen('Game over', 'Press Space to try again');
+    if (game.state === 'gameover') drawEndScreen('Game over', prompt('try again'));
   }
 
   function updateView(dt) {
@@ -611,5 +684,6 @@
   }
 
   window.addEventListener('keydown', onKeyDown);
+  setUpTouch();
   requestAnimationFrame(frame);
 })();

@@ -10,6 +10,62 @@ body {
   background: #1d1f27;
 }
 
+/* Touch controls: hidden until game.js sees a touch screen. */
+#game {
+  touch-action: none; /* swipes on the game must not scroll the page */
+}
+
+.touch-controls {
+  display: none;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 4px 4px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.touch .touch-controls {
+  display: flex;
+}
+
+.touch-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 52px);
+  gap: 6px;
+}
+
+.touch-up { grid-column: 2; grid-row: 1; }
+.touch-left { grid-column: 1; grid-row: 2; }
+.touch-down { grid-column: 2; grid-row: 2; }
+.touch-right { grid-column: 3; grid-row: 2; }
+
+.touch-btn {
+  border: 1px solid #7df9ec;
+  border-radius: 8px;
+  background: #171329;
+  color: #7df9ec;
+  box-shadow: 0 4px #28666b;
+  font: bold 20px 'Courier New', monospace;
+  touch-action: manipulation; /* no double-tap zoom */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px #28666b;
+}
+
+.touch-side {
+  width: 64px;
+  height: 52px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
 canvas {
   display: block;
   max-width: 100%;

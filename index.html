@@ -12,7 +12,17 @@
 <body>
 <main class="arcade">
 <header class="marquee"><div><div class="eyebrow">PRESENTING • ARCADE 01</div><svg class="logo" viewBox="0 0 480 105" role="img" aria-label="Doggy Dodge" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3a1"/><stop offset="1" stop-color="#ff9b38"/></linearGradient></defs><g transform="translate(5 9)"><path fill="#ffcf56" d="M8 8h16v8h8V8h16v8h8v32h-8v16H16V48H8z"/><path fill="#a85a39" d="M0 8h16v32H0zM48 8h16v32H48z"/><path fill="#17112b" d="M20 25h7v8h-7zM37 25h7v8h-7zM27 40h12v8H27z"/><path fill="#fff0cb" d="M20 48h24v12H20z"/></g><g font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="57" letter-spacing="-1" paint-order="stroke fill" stroke-linejoin="bevel"><text x="83" y="67" textLength="390" lengthAdjust="spacingAndGlyphs" stroke="#7130a5" stroke-width="12" transform="translate(0 5)">DOGGY DODGE</text><text x="83" y="67" textLength="390" lengthAdjust="spacingAndGlyphs" stroke="#120b22" stroke-width="7" fill="url(#gold)">DOGGY DODGE</text></g><path d="M84 83h389" stroke="#ff4da6" stroke-width="4"/><text x="278" y="99" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="4" fill="#7df9ec">THE GREAT STREET ESCAPE</text></svg></div><div class="marquee-side"><div class="micro">CLASSIC ARCADE</div><strong>01 / DOGGY DODGE</strong><br><span class="micro">★ HIGH SCORE CHALLENGE ★</span></div></header>
-<section class="stage"><aside class="panel"><h2>01 / MISSION</h2><p>One little dog. One busy road.</p><p>Dodge traffic and make it safely to the other side.</p><div class="stripe"></div></aside><div class="screen"><canvas id="game" width="800" height="600"></canvas></div><aside class="panel"><h2>02 / CONTROLS</h2><p>Movement</p><div class="keys"><span class="key">↑</span><br><span class="key">←</span><span class="key">↓</span><span class="key">→</span></div><p><span class="key">M</span> Sound</p><div class="stripe"></div><p>Watch the road. Time your moves.</p></aside></section>
+<section class="stage"><aside class="panel"><h2>01 / MISSION</h2><p>One little dog. One busy road.</p><p>Dodge traffic and make it safely to the other side.</p><div class="stripe"></div></aside><div class="screen"><canvas id="game" width="800" height="600"></canvas>
+<div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+<button type="button" class="touch-btn touch-side" data-action="mute" aria-label="Sound on or off">SOUND</button>
+<div class="touch-pad">
+<button type="button" class="touch-btn touch-up" data-hop="up" aria-label="Hop up">&#9650;</button>
+<button type="button" class="touch-btn touch-left" data-hop="left" aria-label="Hop left">&#9664;</button>
+<button type="button" class="touch-btn touch-down" data-hop="down" aria-label="Hop down">&#9660;</button>
+<button type="button" class="touch-btn touch-right" data-hop="right" aria-label="Hop right">&#9654;</button>
+</div>
+<button type="button" class="touch-btn touch-side" data-action="start" aria-label="Start game">START</button>
+</div></div><aside class="panel"><h2>02 / CONTROLS</h2><p>Movement</p><div class="keys"><span class="key">↑</span><br><span class="key">←</span><span class="key">↓</span><span class="key">→</span></div><p><span class="key">M</span> Sound</p><div class="stripe"></div><p>Watch the road. Time your moves.</p></aside></section>
 <footer class="status"><span class="live">● ARCADE ONLINE</span><span>DOGGY DODGE • FREE PLAY</span><span>GOOD LUCK, PLAYER 01</span></footer>
 </main>
 <script src="config.js"></script>
